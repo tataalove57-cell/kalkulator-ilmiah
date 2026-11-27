@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c2340">
+  <meta name="description" content="Kalkulator ilmiah dengan operasi dasar, fungsi trigonometri, logaritma, pangkat, dan riwayat perhitungan.">
+  <title>Kalkulator Ilmiah Pro</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <button id="angle-mode" class="angle-mode" type="button" title="Ganti satuan sudut">DEG</button>
+    </header>
+
+    <section class="workspace" aria-label="Kalkulator dan riwayat">
+      <article class="calculator">
+        <div class="display-wrap">
+          <div id="expression" class="expression" aria-live="polite"></div>
+          <input id="layar" type="text" value="0" aria-label="Layar kalkulator"
+                 readonly autocomplete="off">
+        </div>
+
+        <div class="memory-row" aria-label="Kontrol memori">
+          <button data-action="memory-clear">MC</button>
+          <button data-action="memory-recall">MR</button>
+          <button data-action="memory-add">M+</button>
+          <button data-action="memory-subtract">M−</button>
+          <button data-action="memory-store">MS</button>
+        </div>
+
+        <div class="calculator-grid">
+          <button class="tombol-spesial" data-action="percent">%</button>
+          <button class="tombol-spesial" data-action="clear-entry">CE</button>
+          <button class="tombol-spesial" data-action="clear">C</button>
+          <button class="tombol-spesial" data-action="delete">DEL</button>
+
+          <button class="tombol-ilmiah" data-action="inverse">1/x</button>
+          <button class="tombol-ilmiah" data-action="square">x²</button>
+          <button class="tombol-ilmiah" data-action="sqrt">√x</button>
+          <button class="tombol-operator" data-value="/">÷</button>
+
+          <button class="tombol-ilmiah" data-action="factorial">n!</button>
+          <button class="tombol-ilmiah" data-action="paren-open">(</button>
+          <button class="tombol-ilmiah" data-action="paren-close">)</button>
+          <button class="tombol-operator" data-value="*">×</button>
+
+          <button data-value="7">7</button>
+          <button data-value="8">8</button>
+          <button data-value="9">9</button>
+          <button class="tombol-operator" data-value="-">−</button>
+
+          <button data-value="4">4</button>
+          <button data-value="5">5</button>
+          <button data-value="6">6</button>
+          <button class="tombol-operator" data-value="+">+</button>
+
+          <button data-value="1">1</button>
+          <button data-value="2">2</button>
+          <button data-value="3">3</button>
+          <button class="tombol-sama-dengan" data-action="equals">=</button>
+
+          <button class="tombol-operator" data-action="sign">+/−</button>
+          <button data-value="0">0</button>
+          <button data-value=".">.</button>
+          <button class="tombol-ilmiah" data-action="power">xʸ</button>
+
+          <button class="tombol-ilmiah" data-action="pi">π</button>
+          <button class="tombol-ilmiah" data-action="e">e</button>
+          <button class="tombol-ilmiah" data-action="log">log</button>
+          <button class="tombol-ilmiah" data-action="ln">ln</button>
+
+          <button class="tombol-ilmiah" data-action="sin">sin</button>
+          <button class="tombol-ilmiah" data-action="cos">cos</button>
+          <button class="tombol-ilmiah" data-action="tan">tan</button>
+          <button class="tombol-ilmiah" data-action="inverse">1/x</button>
+        </div>
+      </article>
+
+      <aside class="panel-riwayat">
+        <div class="history-heading">
+          <button class="tab-button active" data-tab="history" type="button">Riwayat</button>
+          <button class="tab-button" data-tab="memory" type="button">Memori</button>
+        </div>
+        <div id="history-panel" class="side-panel">
+          <p class="subjudul">Perhitungan terakhir</p>
+          <ul id="daftar-riwayat" aria-live="polite">
+            <li class="empty-history">Belum ada riwayat.</li>
+          </ul>
+        </div>
+        <div id="memory-panel" class="side-panel" hidden>
+          <p class="subjudul">Nilai memori tersimpan</p>
+          <div id="memory-value" class="memory-value">Kosong</div>
+          <button id="clear-memory-panel" class="clear-history" type="button">Hapus memori</button>
+        </div>
+      </aside>
+    </section>
+
+  </main>
+  <script src="script.js?v=5"></script>
+</body>
+</html>
